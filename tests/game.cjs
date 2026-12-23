@@ -57,6 +57,23 @@ const assert = require('node:assert/strict');
     await page.reload();
     await ready();
     assert.equal(await page.textContent('#best'),'0 m');
+    // Exercise the shipped pointer handler on an isolated canvas without timing a race.
+    const moves = await page.evaluate(()=>{
+      const bundle=Array.from(document.scripts).find(s=>s.textContent.includes('function bindLaneSwipe(')).textContent;
+      const handler=bundle.slice(bundle.indexOf('function bindLaneSwipe('),bundle.indexOf('const resetLaneSwipe='));
+      const bind=new Function(handler+'; return bindLaneSwipe')();
+      const canvas=document.createElement('canvas'), turns=[];
+      bind(canvas,step=>turns.push(step),()=>true);
+      const send=(kind,id,x,y)=>canvas.dispatchEvent(new PointerEvent('pointer'+kind,{
+        pointerId:id,isPrimary:id===1,clientX:x,clientY:y
+      }));
+      send('down',1,30,20);send('up',1,60,150);
+      send('down',1,30,20);send('down',2,110,20);send('up',2,10,20);send('up',1,80,24);
+      send('down',1,90,10);send('cancel',1,85,10);send('up',1,10,10);
+      send('down',1,80,20);send('up',1,10,20);
+      return turns;
+    });
+    assert.deepEqual(moves,[1,-1]);
     // NEXT
     assert.deepEqual(errors, []);
     console.log('Passed');
