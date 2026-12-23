@@ -26,6 +26,7 @@ Ride a young sandworm across Arrakis. When the sand starts to rise, switch lanes
 
 | 동작 / Action | 키보드 / Keyboard | 터치 / Touch |
 | --- | --- | --- |
+| 전체 화면 전환 / Toggle fullscreen | <kbd>F</kbd> | 전체 화면 버튼 / Fullscreen |
 | 전체 소리 전환 / Toggle sound | <kbd>M</kbd> | 스피커 버튼 / Speaker |
 | 길 바꾸기 / Change lanes | <kbd>←</kbd> <kbd>→</kbd> 또는 <kbd>A</kbd> <kbd>D</kbd> | 좌우로 밀기 / Swipe |
 | 시작 · 건너뛰기 · 재시작 / Start, skip, retry | <kbd>Space</kbd> | 화면 버튼 / Tap the button |
