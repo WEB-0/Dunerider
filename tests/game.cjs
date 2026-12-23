@@ -43,6 +43,20 @@ const assert = require('node:assert/strict');
     assert.ok(await visible('#hold'));
     await page.click('#home');
     assert.ok(await visible('#play'));
+    const updateBest = value => page.evaluate(value=>{
+      const key='dustwake.best.run';
+      localStorage.setItem(key,value);
+      window.dispatchEvent(new StorageEvent('storage',{key,newValue:value}));
+    },value);
+    await updateBest('Infinity');
+    assert.equal(await page.textContent('#best'),'0 m');
+    await updateBest('420');
+    await updateBest('30');
+    assert.equal(await page.textContent('#best'),'420 m');
+    await updateBest('-20');
+    await page.reload();
+    await ready();
+    assert.equal(await page.textContent('#best'),'0 m');
     // NEXT
     assert.deepEqual(errors, []);
     console.log('Passed');
