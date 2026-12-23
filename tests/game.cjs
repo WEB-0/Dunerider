@@ -83,6 +83,17 @@ const assert = require('node:assert/strict');
     assert.equal(await page.getAttribute('#sound','aria-pressed'),'false');
     await press('Escape');
     await page.click('#home');
+    await page.click('#play');
+    await page.click('#skip');
+    await press('Escape');
+    assert.ok(await page.evaluate(()=>document.getElementById('hud').inert));
+    assert.equal(await page.evaluate(()=>document.activeElement.id),'continue');
+    await press('Enter');
+    assert.ok(!await visible('#hold'));
+    assert.ok(!await page.evaluate(()=>document.getElementById('hud').inert));
+    await press('Escape');
+    await page.click('#home');
+    assert.equal(await page.evaluate(()=>document.activeElement.id),'play');
     // NEXT
     assert.deepEqual(errors, []);
     console.log('Passed');
