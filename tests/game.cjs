@@ -74,6 +74,15 @@ const assert = require('node:assert/strict');
       return turns;
     });
     assert.deepEqual(moves,[1,-1]);
+    await page.click('#play');
+    await press('m');
+    assert.equal(await page.getAttribute('#sound','aria-pressed'),'true');
+    await press('Control+m');
+    assert.equal(await page.getAttribute('#sound','aria-pressed'),'true');
+    await press('m');
+    assert.equal(await page.getAttribute('#sound','aria-pressed'),'false');
+    await press('Escape');
+    await page.click('#home');
     // NEXT
     assert.deepEqual(errors, []);
     console.log('Passed');
