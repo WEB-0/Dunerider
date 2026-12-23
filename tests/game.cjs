@@ -22,6 +22,13 @@ const assert = require('node:assert/strict');
     await page.evaluate(() => document.activeElement.blur());
     await press('Control+Enter');
     assert.ok(await visible('#play'));
+    await page.click('#sound');
+    await page.reload();
+    await ready();
+    assert.equal(await page.getAttribute('#sound','aria-pressed'),'true');
+    assert.equal(await page.getAttribute('#music','aria-pressed'),'false');
+    await page.click('#sound');
+    assert.equal(await page.evaluate(()=>localStorage.getItem('dustwake.muted')),'0');
     // NEXT
     assert.deepEqual(errors, []);
     console.log('Passed');
