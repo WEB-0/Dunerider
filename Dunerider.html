@@ -4792,12 +4792,16 @@ function bindLaneSwipe(surface, move, racing){
     if(swipe?.id===event.pointerId)swipe=null;
   });
   surface.addEventListener("blur",()=>{swipe=null});
-  surface.addEventListener("pointerup",event=>{
+  // Commit at the first decisive movement, at most once per gesture.
+  function resolveSwipe(event){
     if(swipe?.id!==event.pointerId)return;
     const dx=event.clientX-swipe.x,dy=event.clientY-swipe.y;
+    if(event.type==="pointermove" && Math.max(Math.abs(dx),Math.abs(dy))<=24)return;
     swipe=null;
     if(racing() && Math.abs(dx)>Math.max(24,Math.abs(dy)))move(Math.sign(dx));
-  });
+  }
+  surface.addEventListener("pointermove",resolveSwipe);
+  surface.addEventListener("pointerup",resolveSwipe);
   return ()=>{swipe=null};
 }
 const resetLaneSwipe=bindLaneSwipe(window,Yo,()=>qe==="run"&&!Kt);
